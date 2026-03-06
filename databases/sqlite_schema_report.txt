@@ -1,0 +1,608 @@
+============================================================
+DATABASE: databases/dev_databases/formula_1/formula_1.sqlite
+============================================================
+
+TABLE: circuits
+  Rows: 72
+  Columns: 9
+
+  circuitId                 INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  circuitRef                TEXT            NOT NULL=1 DEFAULT='' PK=0
+  name                      TEXT            NOT NULL=1 DEFAULT='' PK=0
+  location                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  country                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  lat                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  lng                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  alt                       INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  url                       TEXT            NOT NULL=1 DEFAULT='' PK=0
+
+TABLE: constructorResults
+  Rows: 11082
+  Columns: 5
+
+  constructorResultsId      INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  constructorId             INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  points                    REAL            NOT NULL=0 DEFAULT=None PK=0
+  status                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: constructorStandings
+  Rows: 11836
+  Columns: 7
+
+  constructorStandingsId    INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  constructorId             INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  points                    REAL            NOT NULL=1 DEFAULT=0 PK=0
+  position                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  positionText              TEXT            NOT NULL=0 DEFAULT=None PK=0
+  wins                      INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+
+TABLE: constructors
+  Rows: 208
+  Columns: 5
+
+  constructorId             INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  constructorRef            TEXT            NOT NULL=1 DEFAULT='' PK=0
+  name                      TEXT            NOT NULL=1 DEFAULT='' PK=0
+  nationality               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  url                       TEXT            NOT NULL=1 DEFAULT='' PK=0
+
+TABLE: driverStandings
+  Rows: 31578
+  Columns: 7
+
+  driverStandingsId         INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  driverId                  INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  points                    REAL            NOT NULL=1 DEFAULT=0 PK=0
+  position                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  positionText              TEXT            NOT NULL=0 DEFAULT=None PK=0
+  wins                      INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+
+TABLE: drivers
+  Rows: 840
+  Columns: 9
+
+  driverId                  INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  driverRef                 TEXT            NOT NULL=1 DEFAULT='' PK=0
+  number                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  code                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  forename                  TEXT            NOT NULL=1 DEFAULT='' PK=0
+  surname                   TEXT            NOT NULL=1 DEFAULT='' PK=0
+  dob                       DATE            NOT NULL=0 DEFAULT=None PK=0
+  nationality               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  url                       TEXT            NOT NULL=1 DEFAULT='' PK=0
+
+TABLE: lapTimes
+  Rows: 420369
+  Columns: 6
+
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  driverId                  INTEGER         NOT NULL=1 DEFAULT=None PK=2
+  lap                       INTEGER         NOT NULL=1 DEFAULT=None PK=3
+  position                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  time                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  milliseconds              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: pitStops
+  Rows: 6070
+  Columns: 7
+
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  driverId                  INTEGER         NOT NULL=1 DEFAULT=None PK=2
+  stop                      INTEGER         NOT NULL=1 DEFAULT=None PK=3
+  lap                       INTEGER         NOT NULL=1 DEFAULT=None PK=0
+  time                      TEXT            NOT NULL=1 DEFAULT=None PK=0
+  duration                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  milliseconds              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: qualifying
+  Rows: 7397
+  Columns: 9
+
+  qualifyId                 INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  driverId                  INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  constructorId             INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  number                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  position                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  q1                        TEXT            NOT NULL=0 DEFAULT=None PK=0
+  q2                        TEXT            NOT NULL=0 DEFAULT=None PK=0
+  q3                        TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: races
+  Rows: 976
+  Columns: 8
+
+  raceId                    INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  year                      INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  round                     INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  circuitId                 INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  name                      TEXT            NOT NULL=1 DEFAULT='' PK=0
+  date                      DATE            NOT NULL=1 DEFAULT='0000-00-00' PK=0
+  time                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  url                       TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: results
+  Rows: 23657
+  Columns: 18
+
+  resultId                  INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  raceId                    INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  driverId                  INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  constructorId             INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  number                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  grid                      INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  position                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  positionText              TEXT            NOT NULL=1 DEFAULT='' PK=0
+  positionOrder             INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  points                    REAL            NOT NULL=1 DEFAULT=0 PK=0
+  laps                      INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+  time                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  milliseconds              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  fastestLap                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  rank                      INTEGER         NOT NULL=0 DEFAULT=0 PK=0
+  fastestLapTime            TEXT            NOT NULL=0 DEFAULT=None PK=0
+  fastestLapSpeed           TEXT            NOT NULL=0 DEFAULT=None PK=0
+  statusId                  INTEGER         NOT NULL=1 DEFAULT=0 PK=0
+
+TABLE: seasons
+  Rows: 68
+  Columns: 2
+
+  year                      INTEGER         NOT NULL=1 DEFAULT=0 PK=1
+  url                       TEXT            NOT NULL=1 DEFAULT='' PK=0
+
+TABLE: sqlite_sequence
+  Rows: 10
+  Columns: 2
+
+  name                                      NOT NULL=0 DEFAULT=None PK=0
+  seq                                       NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: status
+  Rows: 134
+  Columns: 2
+
+  statusId                  INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  status                    TEXT            NOT NULL=1 DEFAULT='' PK=0
+
+============================================================
+DATABASE: databases/dev_databases/california_schools/california_schools.sqlite
+============================================================
+
+TABLE: frpm
+  Rows: 4674
+  Columns: 29
+
+  CDSCode                   TEXT            NOT NULL=1 DEFAULT=None PK=1
+  Academic Year             TEXT            NOT NULL=0 DEFAULT=None PK=0
+  County Code               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  District Code             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  School Code               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  County Name               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  District Name             TEXT            NOT NULL=0 DEFAULT=None PK=0
+  School Name               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  District Type             TEXT            NOT NULL=0 DEFAULT=None PK=0
+  School Type               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Educational Option Type   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  NSLP Provision Status     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Charter School (Y/N)      INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  Charter School Number     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Charter Funding Type      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  IRC                       INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  Low Grade                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  High Grade                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Enrollment (K-12)         REAL            NOT NULL=0 DEFAULT=None PK=0
+  Free Meal Count (K-12)    REAL            NOT NULL=0 DEFAULT=None PK=0
+  Percent (%) Eligible Free (K-12) REAL            NOT NULL=0 DEFAULT=None PK=0
+  FRPM Count (K-12)         REAL            NOT NULL=0 DEFAULT=None PK=0
+  Percent (%) Eligible FRPM (K-12) REAL            NOT NULL=0 DEFAULT=None PK=0
+  Enrollment (Ages 5-17)    REAL            NOT NULL=0 DEFAULT=None PK=0
+  Free Meal Count (Ages 5-17) REAL            NOT NULL=0 DEFAULT=None PK=0
+  Percent (%) Eligible Free (Ages 5-17) REAL            NOT NULL=0 DEFAULT=None PK=0
+  FRPM Count (Ages 5-17)    REAL            NOT NULL=0 DEFAULT=None PK=0
+  Percent (%) Eligible FRPM (Ages 5-17) REAL            NOT NULL=0 DEFAULT=None PK=0
+  2013-14 CALPADS Fall 1 Certification Status INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: satscores
+  Rows: 2263
+  Columns: 11
+
+  cds                       TEXT            NOT NULL=1 DEFAULT=None PK=1
+  rtype                     TEXT            NOT NULL=1 DEFAULT=None PK=0
+  sname                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  dname                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  cname                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  enroll12                  INTEGER         NOT NULL=1 DEFAULT=None PK=0
+  NumTstTakr                INTEGER         NOT NULL=1 DEFAULT=None PK=0
+  AvgScrRead                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  AvgScrMath                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  AvgScrWrite               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  NumGE1500                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: schools
+  Rows: 4674
+  Columns: 49
+
+  CDSCode                   TEXT            NOT NULL=1 DEFAULT=None PK=1
+  NCESDist                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  NCESSchool                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  StatusType                TEXT            NOT NULL=1 DEFAULT=None PK=0
+  County                    TEXT            NOT NULL=1 DEFAULT=None PK=0
+  District                  TEXT            NOT NULL=1 DEFAULT=None PK=0
+  School                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Street                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  StreetAbr                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  City                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Zip                       TEXT            NOT NULL=0 DEFAULT=None PK=0
+  State                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  MailStreet                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  MailStrAbr                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  MailCity                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  MailZip                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  MailState                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Phone                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Ext                       TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Website                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  OpenDate                  DATE            NOT NULL=0 DEFAULT=None PK=0
+  ClosedDate                DATE            NOT NULL=0 DEFAULT=None PK=0
+  Charter                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  CharterNum                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  FundingType               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  DOC                       TEXT            NOT NULL=1 DEFAULT=None PK=0
+  DOCType                   TEXT            NOT NULL=1 DEFAULT=None PK=0
+  SOC                       TEXT            NOT NULL=0 DEFAULT=None PK=0
+  SOCType                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  EdOpsCode                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  EdOpsName                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  EILCode                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  EILName                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  GSoffered                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  GSserved                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Virtual                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  Magnet                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  Latitude                  REAL            NOT NULL=0 DEFAULT=None PK=0
+  Longitude                 REAL            NOT NULL=0 DEFAULT=None PK=0
+  AdmFName1                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmLName1                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmEmail1                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmFName2                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmLName2                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmEmail2                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmFName3                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmLName3                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  AdmEmail3                 TEXT            NOT NULL=0 DEFAULT=None PK=0
+  LastUpdate                DATE            NOT NULL=1 DEFAULT=None PK=0
+
+============================================================
+DATABASE: databases/dev_databases/european_football_2/european_football_2.sqlite
+============================================================
+
+TABLE: Country
+  Rows: 11
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  name                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: League
+  Rows: 11
+  Columns: 3
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  country_id                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  name                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: Match
+  Rows: 25979
+  Columns: 115
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  country_id                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  league_id                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  season                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  stage                     INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  date                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  match_api_id              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_team_api_id          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_team_api_id          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_team_goal            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_team_goal            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X1            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X2            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X3            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X4            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X5            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X6            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X7            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X8            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X9            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X10           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_X11           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X1            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X2            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X3            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X4            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X5            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X6            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X7            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X8            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X9            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X10           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_X11           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y1            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y2            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y3            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y4            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y5            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y6            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y7            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y8            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y9            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y10           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_Y11           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y1            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y2            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y3            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y4            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y5            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y6            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y7            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y8            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y9            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y10           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_Y11           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_1             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_2             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_3             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_4             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_5             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_6             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_7             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_8             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_9             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_10            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  home_player_11            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_1             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_2             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_3             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_4             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_5             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_6             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_7             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_8             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_9             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_10            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  away_player_11            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  goal                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  shoton                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  shotoff                   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  foulcommit                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  card                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  cross                     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  corner                    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  possession                TEXT            NOT NULL=0 DEFAULT=None PK=0
+  B365H                     REAL            NOT NULL=0 DEFAULT=None PK=0
+  B365D                     REAL            NOT NULL=0 DEFAULT=None PK=0
+  B365A                     REAL            NOT NULL=0 DEFAULT=None PK=0
+  BWH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  BWD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  BWA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  IWH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  IWD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  IWA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  LBH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  LBD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  LBA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  PSH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  PSD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  PSA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  WHH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  WHD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  WHA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  SJH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  SJD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  SJA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  VCH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  VCD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  VCA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  GBH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  GBD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  GBA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  BSH                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  BSD                       REAL            NOT NULL=0 DEFAULT=None PK=0
+  BSA                       REAL            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: Player
+  Rows: 9216
+  Columns: 7
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  player_api_id             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  player_name               TEXT            NOT NULL=0 DEFAULT=None PK=0
+  player_fifa_api_id        INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  birthday                  TEXT            NOT NULL=0 DEFAULT=None PK=0
+  height                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  weight                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: Player_Attributes
+  Rows: 148688
+  Columns: 42
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  player_fifa_api_id        INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  player_api_id             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  date                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  overall_rating            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  potential                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  preferred_foot            TEXT            NOT NULL=0 DEFAULT=None PK=0
+  attacking_work_rate       TEXT            NOT NULL=0 DEFAULT=None PK=0
+  defensive_work_rate       TEXT            NOT NULL=0 DEFAULT=None PK=0
+  crossing                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  finishing                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  heading_accuracy          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  short_passing             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  volleys                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  dribbling                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  curve                     INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  free_kick_accuracy        INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  long_passing              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  ball_control              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  acceleration              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  sprint_speed              INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  agility                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  reactions                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  balance                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  shot_power                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  jumping                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  stamina                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  strength                  INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  long_shots                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  aggression                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  interceptions             INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  positioning               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  vision                    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  penalties                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  marking                   INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  standing_tackle           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  sliding_tackle            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  gk_diving                 INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  gk_handling               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  gk_kicking                INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  gk_positioning            INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  gk_reflexes               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: Team
+  Rows: 299
+  Columns: 5
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  team_api_id               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  team_fifa_api_id          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  team_long_name            TEXT            NOT NULL=0 DEFAULT=None PK=0
+  team_short_name           TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: Team_Attributes
+  Rows: 1458
+  Columns: 25
+
+  id                        INTEGER         NOT NULL=0 DEFAULT=None PK=1
+  team_fifa_api_id          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  team_api_id               INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  date                      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlaySpeed          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlaySpeedClass     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlayDribbling      INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlayDribblingClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlayPassing        INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlayPassingClass   TEXT            NOT NULL=0 DEFAULT=None PK=0
+  buildUpPlayPositioningClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationPassing     INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationPassingClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationCrossing    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationCrossingClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationShooting    INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationShootingClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  chanceCreationPositioningClass TEXT            NOT NULL=0 DEFAULT=None PK=0
+  defencePressure           INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  defencePressureClass      TEXT            NOT NULL=0 DEFAULT=None PK=0
+  defenceAggression         INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  defenceAggressionClass    TEXT            NOT NULL=0 DEFAULT=None PK=0
+  defenceTeamWidth          INTEGER         NOT NULL=0 DEFAULT=None PK=0
+  defenceTeamWidthClass     TEXT            NOT NULL=0 DEFAULT=None PK=0
+  defenceDefenderLineClass  TEXT            NOT NULL=0 DEFAULT=None PK=0
+
+TABLE: sqlite_sequence
+  Rows: 7
+  Columns: 2
+
+  name                                      NOT NULL=0 DEFAULT=None PK=0
+  seq                                       NOT NULL=0 DEFAULT=None PK=0
+
+============================================================
+DATABASE: databases/dev_databases/superhero/superhero.sqlite
+============================================================
+
+TABLE: alignment
+  Rows: 4
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  alignment                 TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: attribute
+  Rows: 6
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  attribute_name            TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: colour
+  Rows: 35
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  colour                    TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: gender
+  Rows: 3
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  gender                    TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: hero_attribute
+  Rows: 3738
+  Columns: 3
+
+  hero_id                   INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  attribute_id              INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  attribute_value           INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: hero_power
+  Rows: 5825
+  Columns: 2
+
+  hero_id                   INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  power_id                  INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: publisher
+  Rows: 25
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  publisher_name            TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: race
+  Rows: 61
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  race                      TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: superhero
+  Rows: 699
+  Columns: 12
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  superhero_name            TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+  full_name                 TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+  gender_id                 INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  eye_colour_id             INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  hair_colour_id            INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  skin_colour_id            INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  race_id                   INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  publisher_id              INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  alignment_id              INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  height_cm                 INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+  weight_kg                 INTEGER         NOT NULL=0 DEFAULT=NULL PK=0
+
+TABLE: superpower
+  Rows: 167
+  Columns: 2
+
+  id                        INTEGER         NOT NULL=1 DEFAULT=None PK=1
+  power_name                TEXT            NOT NULL=0 DEFAULT=NULL PK=0
+
