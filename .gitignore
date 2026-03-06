@@ -163,3 +163,7 @@ cython_debug/
 #.idea/
 __MACOSX/
 ._*
+
+*.sqlite
+__MACOSX/
+._*
